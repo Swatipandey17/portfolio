@@ -11,6 +11,8 @@ export const WORK_ITEMS = [
   {
     tag: 'US-based enterprise retail client',
     title: 'Enterprise OMS implementation',
+    image: 'images/oms-collab.jpg',
+    imageAlt: 'Swati Pandey collaborating with engineers on barcode and OMS workflow testing',
     summary:
       'Led product-side coordination of an order management implementation, working across order, inventory and fulfilment workflows.',
     did: 'Wrote SOWs and PRDs; ran client discussions twice a week; coordinated a 13-person cross-functional team; prioritised with RICE and planned sprints.',
