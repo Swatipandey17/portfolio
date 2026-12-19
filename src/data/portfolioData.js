@@ -1,18 +1,54 @@
 export const EMAIL = 'swatipandey170@gmail.com';
 
-export const STATS = [
-  { metric: '3 hrs → 15 min', label: 'Adding store data to an existing store (Store Launcher)' },
-  { metric: '4 days → 30 min', label: 'OMS verification via a test and validation framework' },
-  { metric: '1–2 days → 10 min', label: 'Bulk query, role and alert updates using Superset MCP' },
-  { metric: '20+ docs · 20 dashboards', label: 'Troubleshooting guides and operational dashboards' },
+export const PROOF_POINTS = [
+  {
+    metric: 'Enterprise OMS Launch',
+    role: 'Product Associate · 13-person team',
+    label: 'Led product coordination, PRDs, SOWs, RICE prioritisation, and sprint delivery for a US retail client.',
+  },
+  {
+    metric: '3 hrs → 15 min',
+    role: 'Product Initiative · Store Launcher',
+    label: 'Automated repetitive store data setup by framing the workflow, user pain, and product requirements.',
+  },
+  {
+    metric: '4 days → 30 min',
+    role: 'End-to-End Owner · OMS-Test',
+    label: 'Defined validation requirements and delivered service + SQL checks across the OFBiz-to-Moqui migration.',
+  },
+];
+
+export const ENTERPRISE_OMS_CASE = [
+  {
+    label: 'Business context',
+    text: 'A US-based enterprise retail client needed a unified Order Management System to coordinate e-commerce and store fulfilment workflows reliably at scale, including peak traffic periods.',
+  },
+  {
+    label: 'User & operational problem',
+    text: 'Operations teams lacked clean visibility into stuck orders (such as packed orders unshipped for days), faced noisy alerts in Receiving, and had manual bottlenecks across imports and checkout adjustments.',
+  },
+  {
+    label: 'Product complexity',
+    text: 'Coordinating order routing, inventory synchronisation, Shopify–OMS data mappings, fulfilment by facility, and real-time inventory visibility at checkout.',
+  },
+  {
+    label: 'My ownership & decisions',
+    text: 'Authored SOWs and PRDs, ran twice-weekly client discussions, prioritised the backlog using RICE, planned sprints, and coordinated a 13-person cross-functional team.',
+  },
+  {
+    label: 'Challenges & trade-offs',
+    text: 'Balanced urgent client requests against engineering capacity by sequencing core order/inventory flows, exception visibility, and peak-season read-replica readiness ahead of lower-impact UI requests.',
+  },
+  {
+    label: 'Outcome & impact',
+    text: 'Requirements reached engineering clearly with blockers tracked openly, Black Friday / Cyber Monday traffic was supported, and teams gained clearer operational KPIs and reduced manual effort.',
+  },
 ];
 
 export const WORK_ITEMS = [
   {
     tag: 'US-based enterprise retail client',
     title: 'Enterprise OMS implementation',
-    image: 'images/oms-collab.jpg',
-    imageAlt: 'Swati Pandey collaborating with engineers on barcode and OMS workflow testing',
     summary:
       'Led product-side coordination of an order management implementation, working across order, inventory and fulfilment workflows.',
     did: 'Wrote SOWs and PRDs; ran client discussions twice a week; coordinated a 13-person cross-functional team; prioritised with RICE and planned sprints.',
@@ -24,7 +60,7 @@ export const WORK_ITEMS = [
     title: 'OMS test and validation framework',
     summary:
       'Order-flow functionality was moving platforms and needed fast, reliable verification.',
-    did: 'Owned and delivered a framework of services and SQL checks covering Shopify–OMS data mapping, order reconciliation and data consistency.',
+    did: 'Owned and delivered a framework of services, API/GraphQL checks (Postman, Playwright), and SQL checks covering Shopify–OMS data mapping, order reconciliation and data consistency.',
     outcome: 'Verification dropped from about 4 days to 30 minutes.',
     roles: ['po', 'pa'],
     caseStudyHref: '#oms-test',
@@ -41,7 +77,7 @@ export const WORK_ITEMS = [
     tag: 'Analytics',
     title: 'Operational dashboards and Superset MCP',
     summary: 'Teams needed visibility into exceptions, such as orders packed but unshipped for days.',
-    did: 'Built about 20 dashboards on Apache Superset; used Superset MCP to bulk-update queries, roles and alerts.',
+    did: 'Built about 20 dashboards on Apache Superset and Tathya, created OLAP reports with Apache NiFi, and used Superset MCP to bulk-update queries, roles and alerts.',
     outcome: '1–2 days of manual updates done in about 10 minutes.',
     roles: ['pa'],
   },
@@ -79,34 +115,6 @@ export const WORK_ITEMS = [
   },
 ];
 
-export const SKILLS = [
-  {
-    title: 'Product management',
-    items: 'Discovery, PRDs, SOWs, RICE prioritisation, sprint planning, UAT, stakeholder management.',
-    proof: 'Shown in the enterprise OMS implementation.',
-  },
-  {
-    title: 'Product analytics',
-    items: 'SQL (joins, CTEs), Apache Superset, Tathya, OLAP reports with Apache NiFi, KPI reporting.',
-    proof: 'Shown in the dashboards and KPI reports.',
-  },
-  {
-    title: 'Technical',
-    items: 'GraphQL, API testing, Postman, Playwright, Python, Shopify integrations, OMS and e-commerce systems.',
-    proof: 'Shown in the validation framework and the user provisioning script.',
-  },
-  {
-    title: 'AI and automation',
-    items: 'Claude, Antigravity, MCP, AI-assisted workflows, spotting automation opportunities.',
-    proof: 'Shown in the CSV import checker and Superset MCP.',
-  },
-  {
-    title: 'HubSpot: practical skills demonstration',
-    items: 'Placeholder: add the problem, approach, output and what it shows.',
-    proof: '[Add evidence]',
-  },
-];
-
 export const CATALOG_SKUS = ['SKU-A', 'SKU-B', 'SKU-C'];
 
 export const SAMPLE_IMPORT_ROWS = [
@@ -117,7 +125,6 @@ export const SAMPLE_IMPORT_ROWS = [
 ];
 
 export const CASE_STUDIES = [
-  { title: 'Vogya', summary: '[Add product context and notes]' },
   { title: 'Google Maps', summary: 'Lens: search success, route completion, navigation usage, retention.' },
   { title: 'Shopify', summary: 'Lens: merchant activation, time to first product listing, conversion.' },
   { title: 'Swiggy', summary: 'Lens: order conversion, delivery experience, repeat orders, cancellations.' },
