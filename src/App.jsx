@@ -63,35 +63,28 @@ export default function App() {
       </nav>
 
       <header className="wrap hero">
-        <div className="hero-grid">
-          <div>
-            <p className="eyebrow">Product Associate · Open to APM, Product Owner and Product Analyst roles</p>
-            <h1>
-              Turning complex workflows into <em>better product experiences.</em>
-            </h1>
-            <p className="role">Swati Pandey · Product Associate, HotWax Commerce</p>
-            <p className="lead" style={{ margin: 0 }}>
-              Nearly three years across B2B SaaS, e-commerce order management and product analytics. I turn customer and
-              operational problems into requirements, work with engineers to ship, and measure what changed.
-            </p>
-            <div className="btns">
-              <a className="btn p" href="#work">
-                Explore my work
-              </a>
-              <a className="btn" href="#cases">
-                View case studies
-              </a>
-              <a className="btn" href={`mailto:${EMAIL}?subject=R%C3%A9sum%C3%A9%20request`}>
-                Request résumé
-              </a>
-              <a className="btn" href="#contact">
-                Let’s connect
-              </a>
-            </div>
-          </div>
-          <figure className="hero-photo">
-            <img src={`${base}images/hero-portrait.jpg`} alt="Swati Pandey portrait" />
-          </figure>
+        <p className="eyebrow">Product Associate · Open to APM, Product Owner and Product Analyst roles</p>
+        <h1>
+          Turning complex workflows into <em>better product experiences.</em>
+        </h1>
+        <p className="role">Swati Pandey · Product Associate, HotWax Commerce</p>
+        <p className="lead" style={{ margin: 0 }}>
+          Nearly three years across B2B SaaS, e-commerce order management and product analytics. I turn customer and
+          operational problems into requirements, work with engineers to ship, and measure what changed.
+        </p>
+        <div className="btns">
+          <a className="btn p" href="#work">
+            Explore my work
+          </a>
+          <a className="btn" href="#cases">
+            View case studies
+          </a>
+          <a className="btn" href={`mailto:${EMAIL}?subject=R%C3%A9sum%C3%A9%20request`}>
+            Request résumé
+          </a>
+          <a className="btn" href="#contact">
+            Let’s connect
+          </a>
         </div>
         <div className="stats">
           {STATS.map((s) => (
@@ -521,10 +514,15 @@ export default function App() {
               </p>
             </article>
             <article className="card">
-              <div className="card-media">
+              <div className="media-pair">
                 <img
                   src={`${base}images/cycle-count.jpg`}
                   alt="Swati Pandey using a barcode scanner to test inventory cycle count workflows"
+                  loading="lazy"
+                />
+                <img
+                  src={`${base}images/oms-collab.jpg`}
+                  alt="Swati Pandey reviewing cycle count and barcode scan data with teammates"
                   loading="lazy"
                 />
               </div>
