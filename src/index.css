@@ -208,9 +208,17 @@ h2 {
   font-size: 13px;
   color: var(--mute);
 }
+.hero-name {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
 h1 {
-  font-size: clamp(38px, 7vw, 72px);
-  max-width: 15ch;
+  font-size: clamp(36px, 6.4vw, 64px);
+  max-width: 16ch;
 }
 h1 em {
   color: var(--accent);
@@ -247,7 +255,7 @@ h1 em {
 }
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 0;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -261,17 +269,67 @@ h1 em {
 }
 .stat strong {
   display: block;
-  font: 500 30px Fraunces, Georgia, serif;
+  font: 500 24px Fraunces, Georgia, serif;
   color: var(--accent);
+  margin-bottom: 6px;
+}
+.stat .stat-role {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin-bottom: 4px;
 }
 .stat span {
   font-size: 14px;
   color: var(--mute);
 }
+.cs-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin: 22px 0;
+}
+.cs-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+  border-radius: 4px;
+}
+.cs-box h4 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.cs-box p {
+  margin: 0;
+  font-size: 15px;
+}
+.metric-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+.metric-list li {
+  margin-bottom: 6px;
+  color: var(--mute);
+}
+.metric-list strong {
+  color: var(--ink);
+}
 .grid {
   display: grid;
   gap: 18px;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+}
+.grid-2 {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
 }
 .card {
   background: var(--surface);
