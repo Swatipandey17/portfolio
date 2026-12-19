@@ -3,9 +3,9 @@ import {
   CASE_STUDIES,
   CATALOG_SKUS,
   EMAIL,
+  ENTERPRISE_OMS_CASE,
+  PROOF_POINTS,
   SAMPLE_IMPORT_ROWS,
-  SKILLS,
-  STATS,
   WORK_ITEMS,
 } from './data/portfolioData';
 
@@ -45,11 +45,10 @@ export default function App() {
         <div className="wrap">
           <b>Swati Pandey</b>
           <a href="#work">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#ai">AI</a>
-          <a href="#thinking">Projects</a>
-          <a href="#initiative">Initiative</a>
-          <a href="#cases">Case studies</a>
+          <a href="#oms-case">Case studies</a>
+          <a href="#decisions">Product decisions</a>
+          <a href="#oms-test">OMS-Test</a>
+          <a href="#beyond">Beyond delivery</a>
           <a href="#contact">Contact</a>
           <button
             className="theme-btn"
@@ -63,33 +62,32 @@ export default function App() {
       </nav>
 
       <header className="wrap hero">
-        <p className="eyebrow">Product Associate · Open to APM, Product Owner and Product Analyst roles</p>
+        <p className="hero-name">Swati Pandey</p>
+        <p className="eyebrow">Product Associate · Aspiring APM · B2B SaaS · AI Products</p>
         <h1>
-          Turning complex workflows into <em>better product experiences.</em>
+          I turn complex business problems into <em>scalable product solutions.</em>
         </h1>
-        <p className="role">Swati Pandey · Product Associate, HotWax Commerce</p>
+        <p className="role">Product Associate, HotWax Commerce · Nearly 3 years in B2B SaaS &amp; Enterprise OMS</p>
         <p className="lead" style={{ margin: 0 }}>
-          Nearly three years across B2B SaaS, e-commerce order management and product analytics. I turn customer and
-          operational problems into requirements, work with engineers to ship, and measure what changed.
+          Through product discovery, technical collaboration, and data-driven execution, I take operational and customer
+          pain points from problem framing to production.
         </p>
         <div className="btns">
-          <a className="btn p" href="#work">
-            Explore my work
-          </a>
-          <a className="btn" href="#cases">
-            View case studies
+          <a className="btn p" href="#oms-case">
+            View Case Studies
           </a>
           <a className="btn" href={`mailto:${EMAIL}?subject=R%C3%A9sum%C3%A9%20request`}>
-            Request résumé
+            Request Resume
           </a>
           <a className="btn" href="#contact">
-            Let’s connect
+            Contact Me
           </a>
         </div>
         <div className="stats">
-          {STATS.map((s) => (
+          {PROOF_POINTS.map((s) => (
             <div className="stat" key={s.metric}>
               <strong>{s.metric}</strong>
+              <span className="stat-role">{s.role}</span>
               <span>{s.label}</span>
             </div>
           ))}
@@ -98,24 +96,24 @@ export default function App() {
 
       <section id="work">
         <div className="wrap">
-          <p className="eyebrow">Experience</p>
+          <p className="eyebrow">Experience &amp; Delivery</p>
           <h2>From Product Associate Intern to Product Associate</h2>
           <p className="lead">
-            My journey at HotWax Commerce, from client tickets and documentation to enterprise delivery and shipped
-            features.
+            Nearly three years at HotWax Commerce—from analysing 90 days of support tickets to leading enterprise OMS
+            delivery and shipping AI/automation tooling.
           </p>
           <div className="tl">
             <div>
               <strong>Product Associate</strong> <small>· Aug 2024 – Nov 2026</small>
               <br />
-              Enterprise OMS implementation, product analytics, AI-assisted tooling, peak-season readiness.
+              Enterprise OMS implementation, product analytics (20+ Superset dashboards, Superset MCP), AI-assisted
+              tooling, peak-season readiness.
             </div>
             <div>
               <strong>Product Associate Intern</strong> <small>· Feb 2024 – Jul 2024</small>
               <br />
-              Analysed ~90 days of Slack and call history to find recurring issues; wrote 20+ GitBook troubleshooting guides
-              (context, steps, resolution, customer reply, escalation contact); built reusable response templates;
-              supported the UCG sprint.
+              Analysed ~90 days of Slack and call history to identify recurring issues; wrote 20+ GitBook troubleshooting
+              guides; built reusable response templates; supported the UCG sprint.
             </div>
           </div>
 
@@ -171,174 +169,156 @@ export default function App() {
               );
             })}
           </div>
-          <p className="note">
-            Client names, internal screenshots and proprietary implementation details are intentionally left out.
-            Walkthroughs are available in interviews.
-          </p>
         </div>
       </section>
 
-      <section id="oms-test" className="cs">
+      <section id="oms-case" className="cs">
         <div className="wrap">
-          <p className="eyebrow">Experience · Case study</p>
-          <h2>OMS-Test: validating an order flow migration</h2>
+          <p className="eyebrow">Featured Case Study</p>
+          <h2>Enterprise Order Management System Implementation</h2>
           <p className="lead">
-            An internal HotWax Commerce capability. This is a sanitised, high-level account. No source code, screenshots,
-            schemas or client details are shown.
+            End-to-end product coordination for a US-based enterprise retail client—aligning business goals, order &amp;
+            inventory complexity, and engineering execution.
           </p>
 
-          <div className="card">
-            <span className="tag c">Reported result</span>
-            <div className="big">{omsAfter ? '~30 min' : '~4 days'}</div>
-            <div className="lens" role="group" aria-label="Before or after">
-              <button type="button" aria-pressed={!omsAfter} onClick={() => setOmsAfter(false)}>
-                Before: manual verification
-              </button>
-              <button type="button" aria-pressed={omsAfter} onClick={() => setOmsAfter(true)}>
-                After: validation framework
-              </button>
-            </div>
-            <div className="bars">
-              <div className="bar" style={{ width: omsAfter ? '4%' : '100%' }}>
-                {omsAfter ? '~30 min' : '~4 days'}
+          <div className="cs-grid">
+            {ENTERPRISE_OMS_CASE.map((item) => (
+              <div className="cs-box" key={item.label}>
+                <h4>{item.label}</h4>
+                <p>{item.text}</p>
               </div>
-            </div>
-            <p style={{ color: 'var(--mute)', fontSize: 13 }}>
-              Reported reduction in verification time. Bar length is illustrative, not to scale.
-            </p>
-          </div>
-
-          <h3>Overview</h3>
-          <p>
-            HotWax Commerce was rewriting its order-flow functionality from Apache OFBiz to Moqui. OMS-Test is the
-            service-based and SQL-based validation capability that helped check the new implementation. It is an
-            internal capability, not a public product.
-          </p>
-          <h3>Context</h3>
-          <p>
-            During the transition, order data and workflows had to keep producing the expected results, and the data
-            mapping between Shopify and the OMS had to stay correct.
-          </p>
-          <h3>The problem</h3>
-          <ul>
-            <li>Order-flow verification was manual and took about four days.</li>
-            <li>Shopify-to-OMS mappings, order reconciliation and database consistency all needed checking.</li>
-            <li>The checks repeated through implementation and testing, so feedback arrived late.</li>
-          </ul>
-          <h3>The solution</h3>
-          <p>
-            A framework that validates in a systematic, repeatable way: Shopify and OMS data mappings, order
-            reconciliation, database consistency, critical order-flow behaviour, and the accuracy of the new
-            implementation.
-          </p>
-          <h3>How it works (conceptual)</h3>
-          <div className="flow">
-            <div>Order flow migration</div>
-            <div>Shopify and OMS data</div>
-            <div>Validation framework</div>
-            <div>Mapping and reconciliation checks</div>
-            <div>Database consistency checks</div>
-            <div>Validation results</div>
-          </div>
-          <p style={{ color: 'var(--mute)', fontSize: 13 }}>
-            Conceptual illustration only. It does not represent proprietary architecture.
-          </p>
-          <h3>My product contribution</h3>
-          <p>I owned this project end to end, from defining the problem to delivering the validation framework.</p>
-          <ul>
-            <li>Defined the validation problem in the OFBiz-to-Moqui order-flow migration.</li>
-            <li>Worked out the business and technical requirements, and what needed to be validated.</li>
-            <li>Worked with engineering and testing teams to build and run the checks.</li>
-            <li>Delivered the framework and drove the verification time from about four days to about 30 minutes.</li>
-          </ul>
-          <p className="note">
-            [Edit: add specifics, such as the checks you defined, tools you used, who you worked with and what you
-            built yourself.]
-          </p>
-          <h3>Cross-functional collaboration</h3>
-          <p>
-            Worked with engineering and testing teams. [Edit: add roles, how often you met, how you handled
-            disagreements.]
-          </p>
-          <h3>Impact</h3>
-          <p>
-            Faster validation cycles, less repetitive manual checking, quicker feedback during implementation, more
-            systematic data consistency checks, and better efficiency for the teams involved in the migration. No
-            accuracy, coverage or financial figures are claimed.
-          </p>
-          <h3>Learnings</h3>
-          <p>
-            Validation is a product capability in its own right: when a system is being rebuilt, a repeatable way to
-            prove it still behaves correctly speeds up everything else. [Edit: add your own personal learnings.]
-          </p>
-          <figure className="cs-figure">
-            <img
-              src={`${base}images/oms-validation-visual.jpg`}
-              alt="Conceptual OMS-Test validation flow from Shopify Storefront through OMS Validation Engine to Verified Order State"
-              loading="lazy"
-            />
-            <figcaption>
-              Conceptual validation flow (AI-generated editorial diagram; no proprietary screens or schemas).
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="skills">
-        <div className="wrap">
-          <p className="eyebrow">Skills in practice</p>
-          <h2>Skills backed by real work</h2>
-          <p className="lead">Each skill is tied to something I used it for.</p>
-          <div className="grid">
-            {SKILLS.map((s) => (
-              <article className="card" key={s.title}>
-                <h3>{s.title}</h3>
-                <p>{s.items}</p>
-                <p style={{ color: 'var(--mute)' }}>{s.proof}</p>
-              </article>
             ))}
           </div>
+
+          <h3>Reflection: what I would improve if I owned the product today</h3>
+          <p>
+            If I owned the OMS product area today, I would invest earlier in proactive exception detection and self-serve
+            validation before UAT bottlenecks build up—automating order-exception triage (surfacing stuck orders with
+            suggested fixes) and embedding pre-flight checks directly into merchant import and onboarding flows.
+          </p>
         </div>
       </section>
 
-      <section id="ai">
+      <section id="decisions">
         <div className="wrap">
-          <p className="eyebrow">AI in my product work</p>
-          <h2>I ship AI features and use AI to work faster.</h2>
+          <p className="eyebrow">Product Decisions &amp; Thinking</p>
+          <h2>How I frame problems, weigh alternatives, and measure success</h2>
           <p className="lead">
-            Not an AI engineer, but a product person who spots where AI removes real operational effort and takes it to
-            production.
+            Beyond delivery: the product judgment, trade-offs, and metrics behind my initiatives and 0-to-1 concepts.
           </p>
-          <div className="grid">
-            <article className="card">
-              <div className="big">30 min → 10 sec</div>
-              <h3>AI import checker</h3>
-              <p>
-                Flags problems in CSV imports before they cause failures, such as an order that references a missing
-                product.
+
+          <div className="grid-2">
+            <article className="card" id="store-launcher">
+              <span className="tag c">Product Initiative</span>
+              <h3>Store Launcher: Why automate store setup?</h3>
+              <div className="big">3 hrs → 15 min</div>
+              <dl>
+                <dt>Problem &amp; user</dt>
+                <dd>
+                  Internal implementation teams and clients spent ~3 hours manually configuring products, categories, and
+                  inventory on every existing store setup.
+                </dd>
+                <dt>Alternatives considered</dt>
+                <dd>
+                  Standardising manual CSV templates + checklists (still error-prone and slow) vs. engineering-only
+                  backend scripts (not reusable by product/ops).
+                </dd>
+                <dt>Why automation was selected</dt>
+                <dd>
+                  A guided Store Launcher workflow cuts setup time by ~92%, removes human copy-paste errors, and scales
+                  across future client onboardings.
+                </dd>
+                <dt>How success was measured</dt>
+                <dd>End-to-end store data setup time dropped from ~3 hours to ~15 minutes.</dd>
+              </dl>
+              <p style={{ marginTop: 14 }}>
+                <a className="btn" href="https://github.com/swati1717/store-launcher" target="_blank" rel="noopener noreferrer">
+                  View on GitHub ↗
+                </a>
               </p>
             </article>
-            <article className="card">
-              <div className="big">1–2 days → 10 min</div>
-              <h3>Superset MCP</h3>
+
+            <article className="card" id="ayurveda-platform">
+              <span className="tag c">0-to-1 Product Concept</span>
+              <h3>Ayurveda Consultation Platform</h3>
               <p>
-                Bulk-updated queries, roles and alerts through an MCP connection instead of editing each one by hand.
+                A 0-to-1 product concept for booking and running online Ayurveda consultations, designed around trust,
+                low-friction scheduling, and repeat care.
               </p>
+              <dl>
+                <dt>Target user &amp; journey</dt>
+                <dd>
+                  First-time and returning wellness patients: symptom discovery → practitioner match → slot booking →
+                  payment → video/async consultation → follow-up plan.
+                </dd>
+                <dt>MVP scope &amp; prioritisation</dt>
+                <dd>
+                  Prioritised practitioner availability, 2-step booking, and reliable payment confirmation over social
+                  feeds or complex EHR integrations in v1.
+                </dd>
+                <dt>Booking &amp; payment friction</dt>
+                <dd>
+                  Minimised drop-off by avoiding forced account creation before slot selection and supporting instant UPI
+                  / retry-friendly payment states.
+                </dd>
+                <dt>Launch &amp; iteration strategy</dt>
+                <dd>
+                  Start with a focused cohort of practitioners, review drop-off at each funnel step, and iterate on
+                  reminder nudges and follow-up booking.
+                </dd>
+              </dl>
             </article>
+
             <article className="card">
-              <h3>Daily AI workflow</h3>
-              <p>
-                Claude and Antigravity for drafting PRDs, analysing data and prototyping, always with human review of the
-                output.
-              </p>
+              <span className="tag c">Product Analytics</span>
+              <h3>What would I measure &amp; why?</h3>
+              <p>North-star and funnel metrics for the Ayurveda Consultation Platform:</p>
+              <ul className="metric-list">
+                <li>
+                  <strong>Booking conversion rate:</strong> Measures whether slot discovery and UX reduce top-of-funnel
+                  friction.
+                </li>
+                <li>
+                  <strong>Payment success rate:</strong> Catches gateway failures or trust drop-offs at the highest-intent
+                  step.
+                </li>
+                <li>
+                  <strong>Appointment completion rate:</strong> Verifies patients and practitioners actually connect after
+                  booking.
+                </li>
+                <li>
+                  <strong>Cancellation rate:</strong> Signals scheduling mismatch, poor reminders, or long wait times.
+                </li>
+                <li>
+                  <strong>Repeat consultation rate:</strong> Core retention signal showing patients got real value.
+                </li>
+              </ul>
+            </article>
+
+            <article className="card">
+              <span className="tag">AI Concepts · Grounded in Ops</span>
+              <h3>Order Exception Copilot &amp; Client Signal Miner</h3>
+              <dl>
+                <dt>Order Exception Copilot (Concept)</dt>
+                <dd>
+                  Detects stuck orders (e.g. packed but unshipped for days), explains likely root cause, and recommends
+                  the next action—targeting faster time-to-detect and resolution.
+                </dd>
+                <dt>Client Signal Miner (Concept)</dt>
+                <dd>
+                  Clusters recurring Slack threads, tickets, and call notes by frequency and client impact—building on my
+                  90-day ticket analysis to turn support noise into evidence-based roadmap inputs.
+                </dd>
+              </dl>
             </article>
           </div>
+
           <article className="card demo" style={{ marginTop: 18 }}>
-            <span className="tag c">Interactive demo</span>
-            <h3>Try the import check</h3>
+            <span className="tag c">Shipped AI Feature · Interactive Demo</span>
+            <h3>AI CSV Import Checker (30 min → 10 sec)</h3>
             <p>
-              A simplified simulation with made-up sample data. It shows the experience, not the production model or any
-              client data.
+              Shipped to flag import errors—such as an order referencing a missing SKU or blank quantity—before they fail
+              downstream. Simplified simulation with sample data:
             </p>
             <table>
               <thead>
@@ -374,145 +354,66 @@ export default function App() {
         </div>
       </section>
 
-      <section id="thinking">
+      <section id="oms-test" className="cs">
         <div className="wrap">
-          <p className="eyebrow">Product projects</p>
-          <h2>I don’t just analyse products. I think about building them.</h2>
+          <p className="eyebrow">Case Study</p>
+          <h2>OMS-Test: validating an order flow migration</h2>
           <p className="lead">
-            Two product initiatives and two AI concepts, with the problem and the decision logic laid out. Concepts are
-            labelled as such.
+            An internal HotWax Commerce capability built during the Apache OFBiz-to-Moqui migration. Sanitised,
+            high-level account with no proprietary schemas or client data.
           </p>
-          <div className="grid">
-            <article className="card">
-              <span className="tag c">Product initiative</span>
-              <h3>Store Launcher</h3>
-              <div className="big">3 hrs → 15 min</div>
-              <p>
-                Adds products, categories, inventory and other required data to an existing store, replacing repetitive
-                manual setup for internal teams and clients. That is roughly a 92% cut in setup time.
-              </p>
-              <dl>
-                <dt>Problem</dt>
-                <dd>Store data setup was slow, manual and repetitive.</dd>
-                <dt>My role</dt>
-                <dd>Product initiative: problem framing, workflow and requirements.</dd>
-                <dt>Next</dt>
-                <dd>README with screenshots and workflow, added before launch.</dd>
-              </dl>
-              <p style={{ marginTop: 14 }}>
-                <a className="btn" href="https://github.com/swati1717/store-launcher" target="_blank" rel="noopener noreferrer">
-                  View on GitHub ↗
-                </a>
-              </p>
-            </article>
 
-            <article className="card">
-              <span className="tag">Concept · in progress</span>
-              <h3>Health Consultation</h3>
-              <p>
-                A product concept for booking and running health consultations. The full page will cover target users,
-                problem statement, hypothesis, prioritisation, core flow, wireframes, success metrics and roadmap.
-              </p>
-              <dl>
-                <dt>Status</dt>
-                <dd>Concept or prototype only. No users, launch or medical claims are implied.</dd>
-              </dl>
-              <p className="note" style={{ marginBottom: 0 }}>
-                [Add: user journey, wireframes, metrics]
-              </p>
-            </article>
-
-            <article className="card">
-              <span className="tag">AI concept · e-commerce orders</span>
-              <h3>Order Exception Copilot</h3>
-              <p>
-                An AI assistant that finds orders stuck in the fulfilment flow, explains why, and suggests the next
-                action.
-              </p>
-              <dl>
-                <dt>Problem</dt>
-                <dd>
-                  Teams scan dashboards and tickets by hand to find stuck orders (for example, packed but unshipped for
-                  days), then guess at the cause.
-                </dd>
-                <dt>Hypothesis</dt>
-                <dd>
-                  Grouping exceptions by cause and recommending a fix will shorten time to resolution and cut repeat
-                  tickets.
-                </dd>
-                <dt>Proposed metrics</dt>
-                <dd>Time to detect, time to resolve, share of exceptions auto-categorised correctly, tickets per week.</dd>
-                <dt>Builds on</dt>
-                <dd>My work on operational dashboards and the AI import checker.</dd>
-                <dt>Status</dt>
-                <dd>Concept. Not built or shipped.</dd>
-              </dl>
-            </article>
-
-            <article className="card">
-              <span className="tag">AI concept · product discovery</span>
-              <h3>Client Signal Miner</h3>
-              <p>Turns client tickets and call notes into ranked product opportunities.</p>
-              <dl>
-                <dt>Problem</dt>
-                <dd>
-                  Recurring client pain points sit across Slack threads, tickets and calls, so patterns are found late or
-                  by whoever remembers.
-                </dd>
-                <dt>Hypothesis</dt>
-                <dd>
-                  Clustering issues by theme, frequency and affected clients gives product teams an evidence-based
-                  backlog input.
-                </dd>
-                <dt>Proposed metrics</dt>
-                <dd>Share of roadmap items backed by ticket evidence, time to spot a recurring issue, repeat-ticket rate.</dd>
-                <dt>Builds on</dt>
-                <dd>My analysis of about 90 days of Slack and call history and the troubleshooting guides I wrote.</dd>
-                <dt>Status</dt>
-                <dd>Concept. Not built or shipped.</dd>
-              </dl>
-            </article>
+          <div className="card">
+            <span className="tag c">Reported result</span>
+            <div className="big">{omsAfter ? '~30 min' : '~4 days'}</div>
+            <div className="lens" role="group" aria-label="Before or after">
+              <button type="button" aria-pressed={!omsAfter} onClick={() => setOmsAfter(false)}>
+                Before: manual verification
+              </button>
+              <button type="button" aria-pressed={omsAfter} onClick={() => setOmsAfter(true)}>
+                After: validation framework
+              </button>
+            </div>
+            <div className="bars">
+              <div className="bar" style={{ width: omsAfter ? '4%' : '100%' }}>
+                {omsAfter ? '~30 min' : '~4 days'}
+              </div>
+            </div>
+            <p style={{ color: 'var(--mute)', fontSize: 13 }}>
+              Reported reduction in verification time. Bar length is illustrative, not to scale.
+            </p>
           </div>
+
+          <h3>Problem &amp; solution</h3>
+          <p>
+            Manual verification of Shopify-to-OMS mappings, order reconciliation, and database consistency took ~4 days
+            and delayed feedback during the OFBiz-to-Moqui rewrite. I owned the problem end to end—defining business and
+            technical validation requirements with engineering and QA to deliver a repeatable service- and SQL-based
+            framework that cut verification to ~30 minutes.
+          </p>
+
+          <figure className="cs-figure">
+            <img
+              src={`${base}images/oms-validation-visual.jpg`}
+              alt="Conceptual OMS-Test validation flow from Shopify Storefront through OMS Validation Engine to Verified Order State"
+              loading="lazy"
+            />
+            <figcaption>
+              Conceptual validation flow (AI-generated editorial diagram; no proprietary screens or schemas).
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <section id="initiative">
+      <section id="beyond">
         <div className="wrap">
-          <p className="eyebrow">Initiative and leadership</p>
-          <h2>Initiative beyond the job description</h2>
-          <p className="lead">Where I stepped up without being asked.</p>
+          <p className="eyebrow">Beyond Product Delivery</p>
+          <h2>Leadership, collaboration &amp; community</h2>
+          <p className="lead">
+            Supporting evidence of influence without formal authority—cross-functional coordination, hiring panels, and
+            open-source workshops.
+          </p>
           <div className="grid">
-            <article className="card">
-              <div className="media-pair">
-                <img
-                  src={`${base}images/hacktoberfest-award.jpg`}
-                  alt="Swati Pandey presenting a certificate of achievement at HotWax Hacktoberfest meetup"
-                  loading="lazy"
-                />
-                <img
-                  src={`${base}images/workshop-team.jpg`}
-                  alt="HotWax Commerce team workshop session"
-                  loading="lazy"
-                />
-              </div>
-              <h3>Hacktoberfest and workshops</h3>
-              <p>Helped organise Hacktoberfest activities and internal workshops at HotWax Commerce.</p>
-              <p className="note">[Add: what you did and one thing you learned about community]</p>
-            </article>
-            <article className="card">
-              <div className="card-media">
-                <img
-                  src={`${base}images/interview-panel.jpg`}
-                  alt="Swati Pandey at an interview panel desk with laptop and notebook"
-                  loading="lazy"
-                />
-              </div>
-              <h3>Interviewed 200+ candidates</h3>
-              <p>
-                Took part in interview panels for product and analyst roles, evaluating problem-solving, communication and
-                product thinking. This sharpened my own interview sense, from the other side of the table.
-              </p>
-            </article>
             <article className="card">
               <div className="media-pair">
                 <img
@@ -526,10 +427,48 @@ export default function App() {
                   loading="lazy"
                 />
               </div>
-              <h3>Cycle Count</h3>
+              <span className="tag c">Leadership &amp; Collaboration</span>
+              <h3>Cycle Count discovery &amp; cross-functional alignment</h3>
               <p>
-                Contributed to discovery and delivery of Cycle Count, a new store-manager inventory workflow:
-                understanding user workflows, shaping requirements and validating the feature.
+                Partnered with store operations, engineering, and QA to shape the Cycle Count inventory workflow—aligning
+                field requirements with technical feasibility and validating barcode scan flows in practice.
+              </p>
+            </article>
+
+            <article className="card">
+              <div className="card-media">
+                <img
+                  src={`${base}images/interview-panel.jpg`}
+                  alt="Swati Pandey at an interview panel desk with laptop and notebook"
+                  loading="lazy"
+                />
+              </div>
+              <span className="tag c">Hiring &amp; Mentoring</span>
+              <h3>Interviewed 200+ candidates</h3>
+              <p>
+                Evaluated product and analyst candidates on structured problem-solving, communication, and product
+                thinking—sharpening my own bar for clear, evidence-backed product judgment.
+              </p>
+            </article>
+
+            <article className="card">
+              <div className="media-pair">
+                <img
+                  src={`${base}images/hacktoberfest-award.jpg`}
+                  alt="Swati Pandey presenting a certificate of achievement at HotWax Hacktoberfest meetup"
+                  loading="lazy"
+                />
+                <img
+                  src={`${base}images/workshop-team.jpg`}
+                  alt="HotWax Commerce team workshop session"
+                  loading="lazy"
+                />
+              </div>
+              <span className="tag">Open Source &amp; Community</span>
+              <h3>Hacktoberfest &amp; internal workshops</h3>
+              <p>
+                Coordinated Hacktoberfest meetups and internal technical workshops at HotWax Commerce, helping onboard
+                contributors and foster collaborative engineering–product culture.
               </p>
             </article>
           </div>
@@ -538,25 +477,20 @@ export default function App() {
 
       <section id="cases">
         <div className="wrap">
-          <p className="eyebrow">Product case studies</p>
-          <h2>How I analyse products and solve problems</h2>
+          <p className="eyebrow">Independent Product Analyses</p>
+          <h2>How I break down consumer products</h2>
           <p className="lead">
-            Independent product analyses, not employment experience. Proposed improvements are hypotheses, not shipped
-            features.
+            Product tear-downs structured around user pain points, RICE prioritisation, and success metrics.
           </p>
           <div className="grid">
             {CASE_STUDIES.map((c) => (
               <article className="card" key={c.title}>
-                <span className="tag">Independent analysis</span>
+                <span className="tag">Product tear-down</span>
                 <h3>{c.title}</h3>
                 <p>{c.summary}</p>
               </article>
             ))}
           </div>
-          <p className="note">
-            Each case study follows one structure: context, users, pain points, competitors, opportunity,
-            RICE-prioritised solution, success metrics, risks and learnings. Add your notes to expand them.
-          </p>
         </div>
       </section>
 
@@ -566,7 +500,7 @@ export default function App() {
           <h2>Let’s talk product.</h2>
           <p className="lead">Open to Associate Product Manager, Product Owner and Product Analyst roles across India.</p>
           <div className="btns" style={{ marginBottom: 0 }}>
-            <a className="btn p" href={`mailto:${EMAIL}?subject=Product%20role%20opportunity`}>
+            <a className="btn p" href={`mailto:${EMAIL}?subject=APM%20role%20opportunity`}>
               Email me
             </a>
             <a
@@ -590,7 +524,9 @@ export default function App() {
       </section>
 
       <footer>
-        <div className="wrap">Swati Pandey · B.Tech Information Technology (AI), Medi-Caps University, Indore · Based in India</div>
+        <div className="wrap">
+          Swati Pandey · B.Tech Information Technology (AI), Medi-Caps University, Indore · Based in India
+        </div>
       </footer>
     </>
   );
