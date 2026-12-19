@@ -9,6 +9,8 @@ import {
   WORK_ITEMS,
 } from './data/portfolioData';
 
+const base = import.meta.env.BASE_URL;
+
 function getRowIssue(row) {
   if (!CATALOG_SKUS.includes(row.sku)) {
     return `references missing product ${row.sku}`;
@@ -61,28 +63,35 @@ export default function App() {
       </nav>
 
       <header className="wrap hero">
-        <p className="eyebrow">Product Associate · Open to APM, Product Owner and Product Analyst roles</p>
-        <h1>
-          Turning complex workflows into <em>better product experiences.</em>
-        </h1>
-        <p className="role">Swati Pandey · Product Associate, HotWax Commerce</p>
-        <p className="lead" style={{ margin: 0 }}>
-          Nearly three years across B2B SaaS, e-commerce order management and product analytics. I turn customer and
-          operational problems into requirements, work with engineers to ship, and measure what changed.
-        </p>
-        <div className="btns">
-          <a className="btn p" href="#work">
-            Explore my work
-          </a>
-          <a className="btn" href="#cases">
-            View case studies
-          </a>
-          <a className="btn" href={`mailto:${EMAIL}?subject=R%C3%A9sum%C3%A9%20request`}>
-            Request résumé
-          </a>
-          <a className="btn" href="#contact">
-            Let’s connect
-          </a>
+        <div className="hero-grid">
+          <div>
+            <p className="eyebrow">Product Associate · Open to APM, Product Owner and Product Analyst roles</p>
+            <h1>
+              Turning complex workflows into <em>better product experiences.</em>
+            </h1>
+            <p className="role">Swati Pandey · Product Associate, HotWax Commerce</p>
+            <p className="lead" style={{ margin: 0 }}>
+              Nearly three years across B2B SaaS, e-commerce order management and product analytics. I turn customer and
+              operational problems into requirements, work with engineers to ship, and measure what changed.
+            </p>
+            <div className="btns">
+              <a className="btn p" href="#work">
+                Explore my work
+              </a>
+              <a className="btn" href="#cases">
+                View case studies
+              </a>
+              <a className="btn" href={`mailto:${EMAIL}?subject=R%C3%A9sum%C3%A9%20request`}>
+                Request résumé
+              </a>
+              <a className="btn" href="#contact">
+                Let’s connect
+              </a>
+            </div>
+          </div>
+          <figure className="hero-photo">
+            <img src={`${base}images/hero-portrait.jpg`} alt="Swati Pandey portrait" />
+          </figure>
         </div>
         <div className="stats">
           {STATS.map((s) => (
@@ -141,6 +150,11 @@ export default function App() {
               const dimmed = roleFilter !== 'all' && !item.roles.includes(roleFilter);
               return (
                 <article className={`card${dimmed ? ' dim' : ''}`} key={item.title}>
+                  {item.image && (
+                    <div className="card-media">
+                      <img src={`${base}${item.image}`} alt={item.imageAlt || item.title} loading="lazy" />
+                    </div>
+                  )}
                   <span className="tag c">{item.tag}</span>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
@@ -264,7 +278,16 @@ export default function App() {
             Validation is a product capability in its own right: when a system is being rebuilt, a repeatable way to
             prove it still behaves correctly speeds up everything else. [Edit: add your own personal learnings.]
           </p>
-          <p className="note">[Placeholder: sanitised screenshots or workflow visuals, if you can provide them.]</p>
+          <figure className="cs-figure">
+            <img
+              src={`${base}images/oms-validation-visual.jpg`}
+              alt="Conceptual OMS-Test validation flow from Shopify Storefront through OMS Validation Engine to Verified Order State"
+              loading="lazy"
+            />
+            <figcaption>
+              Conceptual validation flow (AI-generated editorial diagram; no proprietary screens or schemas).
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -467,11 +490,30 @@ export default function App() {
           <p className="lead">Where I stepped up without being asked.</p>
           <div className="grid">
             <article className="card">
+              <div className="media-pair">
+                <img
+                  src={`${base}images/hacktoberfest-award.jpg`}
+                  alt="Swati Pandey presenting a certificate of achievement at HotWax Hacktoberfest meetup"
+                  loading="lazy"
+                />
+                <img
+                  src={`${base}images/workshop-team.jpg`}
+                  alt="HotWax Commerce team workshop session"
+                  loading="lazy"
+                />
+              </div>
               <h3>Hacktoberfest and workshops</h3>
               <p>Helped organise Hacktoberfest activities and internal workshops at HotWax Commerce.</p>
               <p className="note">[Add: what you did and one thing you learned about community]</p>
             </article>
             <article className="card">
+              <div className="card-media">
+                <img
+                  src={`${base}images/interview-panel.jpg`}
+                  alt="Swati Pandey at an interview panel desk with laptop and notebook"
+                  loading="lazy"
+                />
+              </div>
               <h3>Interviewed 200+ candidates</h3>
               <p>
                 Took part in interview panels for product and analyst roles, evaluating problem-solving, communication and
@@ -479,6 +521,13 @@ export default function App() {
               </p>
             </article>
             <article className="card">
+              <div className="card-media">
+                <img
+                  src={`${base}images/cycle-count.jpg`}
+                  alt="Swati Pandey using a barcode scanner to test inventory cycle count workflows"
+                  loading="lazy"
+                />
+              </div>
               <h3>Cycle Count</h3>
               <p>
                 Contributed to discovery and delivery of Cycle Count, a new store-manager inventory workflow:
