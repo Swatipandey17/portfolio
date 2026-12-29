@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import OmsTestCaseStudy from './components/OmsTestCaseStudy';
 import {
+  AYURVEDA_PROJECT,
   CASE_STUDIES,
   CATALOG_SKUS,
   EMAIL,
-  ENTERPRISE_OMS_CASE,
   PROOF_POINTS,
   SAMPLE_IMPORT_ROWS,
   WORK_ITEMS,
@@ -23,8 +24,10 @@ function getRowIssue(row) {
 
 export default function App() {
   const [roleFilter, setRoleFilter] = useState('all');
-  const [omsAfter, setOmsAfter] = useState(false);
+  const [omsExpanded, setOmsExpanded] = useState(false);
+  const [ayurvedaExpanded, setAyurvedaExpanded] = useState(false);
   const [checkedImport, setCheckedImport] = useState(false);
+  const [activeCaseId, setActiveCaseId] = useState(CASE_STUDIES[0].id);
   const [showTopBtn, setShowTopBtn] = useState(false);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -51,6 +54,7 @@ export default function App() {
     ? SAMPLE_IMPORT_ROWS.map((row) => ({ ...row, issue: getRowIssue(row) }))
     : [];
   const foundIssues = importIssues.filter((r) => r.issue);
+  const activeCase = CASE_STUDIES.find((c) => c.id === activeCaseId) || CASE_STUDIES[0];
 
   return (
     <>
@@ -70,11 +74,11 @@ export default function App() {
 
       <header className="wrap hero" id="top">
         <p className="hero-name">Swati Pandey</p>
-        <p className="eyebrow">Product Associate · Aspiring APM · B2B SaaS · AI Products</p>
+        <p className="eyebrow">Associate Product Manager · B2B SaaS · AI Products</p>
         <h1>
           I turn complex business problems into <em>scalable product solutions.</em>
         </h1>
-        <p className="role">Product Associate, HotWax Commerce · Nearly 3 years in B2B SaaS &amp; Enterprise OMS</p>
+        <p className="role">Nearly 3 years in B2B SaaS &amp; Enterprise OMS · HotWax Commerce</p>
         <p className="lead" style={{ margin: 0 }}>
           Through product discovery, technical collaboration, and data-driven execution, I take operational and customer
           pain points from problem framing to production.
@@ -104,7 +108,7 @@ export default function App() {
       <section id="work">
         <div className="wrap">
           <p className="eyebrow">Experience &amp; Delivery</p>
-          <h2>From Product Associate Intern to Product Associate</h2>
+          <h2>From Product Associate Intern to Enterprise Delivery</h2>
           <p className="lead">
             Nearly three years at HotWax Commerce—from analysing 90 days of support tickets to leading enterprise OMS
             delivery and shipping AI/automation tooling.
@@ -148,11 +152,6 @@ export default function App() {
               const dimmed = roleFilter !== 'all' && !item.roles.includes(roleFilter);
               return (
                 <article className={`card${dimmed ? ' dim' : ''}`} key={item.title}>
-                  {item.image && (
-                    <div className="card-media">
-                      <img src={`${base}${item.image}`} alt={item.imageAlt || item.title} loading="lazy" />
-                    </div>
-                  )}
                   <span className="tag c">{item.tag}</span>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
@@ -181,28 +180,105 @@ export default function App() {
 
       <section id="oms-case" className="cs">
         <div className="wrap">
-          <p className="eyebrow">Featured Case Study</p>
+          <p className="eyebrow">Featured Case Study | B2B SaaS | Enterprise Retail | Product Execution</p>
           <h2>Enterprise Order Management System Implementation</h2>
           <p className="lead">
-            End-to-end product coordination for a US-based enterprise retail client—aligning business goals, order &amp;
-            inventory complexity, and engineering execution.
+            Coordinated end-to-end OMS implementation for a US-based enterprise retail client, translating complex
+            business and fulfilment requirements into engineering execution.
           </p>
 
-          <div className="cs-grid">
-            {ENTERPRISE_OMS_CASE.map((item) => (
-              <div className="cs-box" key={item.label}>
-                <h4>{item.label}</h4>
-                <p>{item.text}</p>
+          <div className="card">
+            <div className="cs-summary-row">
+              <div className="cs-box">
+                <h4>The Problem</h4>
+                <p>
+                  Limited visibility into stuck orders, noisy receiving alerts, manual import bottlenecks, and inventory
+                  inconsistencies during peak traffic.
+                </p>
               </div>
-            ))}
-          </div>
+              <div className="cs-box">
+                <h4>My Ownership</h4>
+                <p>
+                  Authored PRDs &amp; SOWs, ran twice-weekly client discussions, prioritised with RICE, and coordinated a
+                  13-member cross-functional team to launch.
+                </p>
+              </div>
+              <div className="cs-box">
+                <h4>Outcome</h4>
+                <p>
+                  Delivered on schedule, supported Black Friday &amp; Cyber Monday traffic, and improved operational
+                  visibility through dashboards and exception tracking.
+                </p>
+              </div>
+            </div>
 
-          <h3>Reflection: what I would improve if I owned the product today</h3>
-          <p>
-            If I owned the OMS product area today, I would invest earlier in proactive exception detection and self-serve
-            validation before UAT bottlenecks build up—automating order-exception triage (surfacing stuck orders with
-            suggested fixes) and embedding pre-flight checks directly into merchant import and onboarding flows.
-          </p>
+            <button
+              className="read-more-btn"
+              type="button"
+              aria-expanded={omsExpanded}
+              onClick={() => setOmsExpanded((prev) => !prev)}
+            >
+              {omsExpanded ? 'Show less ↑' : 'Read full case study →'}
+            </button>
+
+            {omsExpanded && (
+              <div className="cs-detail">
+                <h3>Business &amp; User Problem</h3>
+                <p>
+                  The retailer faced operational challenges across e-commerce and store fulfilment, including limited
+                  visibility into stuck orders, noisy receiving alerts, manual import bottlenecks, and inventory
+                  inconsistencies during peak traffic.
+                </p>
+
+                <h3>My Role &amp; Ownership</h3>
+                <ul className="cs-list">
+                  <li>
+                    Authored PRDs, SOWs, and functional workflows, translating client requirements into actionable
+                    engineering tasks.
+                  </li>
+                  <li>
+                    Led twice-weekly client discussions to align business priorities, clarify requirements, and track
+                    blockers.
+                  </li>
+                  <li>
+                    Prioritised features using RICE and coordinated sprint execution across a 13-member cross-functional
+                    team.
+                  </li>
+                  <li>
+                    Worked across order routing, Shopify–OMS data mapping, inventory synchronisation, and fulfilment
+                    workflows.
+                  </li>
+                </ul>
+
+                <h3>Key Product Decisions</h3>
+                <p>
+                  Balanced urgent client requests against engineering capacity by prioritising core order and inventory
+                  reliability, operational exception visibility, and peak-season readiness over lower-impact UI
+                  enhancements.
+                </p>
+
+                <h3>Challenges &amp; Outcomes</h3>
+                <ul className="cs-list">
+                  <li>Coordinated complex OMS workflows through implementation and production launch.</li>
+                  <li>
+                    Supported Black Friday and Cyber Monday readiness through inventory visibility and read-replica
+                    planning.
+                  </li>
+                  <li>
+                    Improved operational visibility through dashboards and exception tracking, helping teams identify
+                    fulfilment bottlenecks and reduce manual investigation.
+                  </li>
+                </ul>
+
+                <h3>What I Would Improve</h3>
+                <p>
+                  I would move from reactive exception handling toward proactive operational intelligence by introducing
+                  automated stuck-order detection with suggested corrective actions and pre-flight validation for
+                  merchant imports and onboarding, reducing manual troubleshooting and UAT bottlenecks.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -211,8 +287,113 @@ export default function App() {
           <p className="eyebrow">Product Decisions &amp; Thinking</p>
           <h2>How I frame problems, weigh alternatives, and measure success</h2>
           <p className="lead">
-            Beyond delivery: the product judgment, trade-offs, and metrics behind my initiatives and 0-to-1 concepts.
+            Beyond delivery: the product judgment, trade-offs, and metrics behind my 0-to-1 builds and initiatives.
           </p>
+
+          <article className="card" id="ayurveda-platform" style={{ marginBottom: 18 }}>
+            <span className="tag c">{AYURVEDA_PROJECT.subtitle}</span>
+            <h3>{AYURVEDA_PROJECT.title}</h3>
+            <p>
+              A live, zero-commission digital clinic for Dr. Rajnish Pandey built to make online Ayurveda consultations
+              accessible to elderly (70+) patients and semi-urban families without app downloads or language barriers.
+            </p>
+
+            <div className="cs-summary-row">
+              <div className="cs-box">
+                <h4>The Problem</h4>
+                <p>
+                  Manual phone/WhatsApp booking, English-heavy apps, and complex forms excluded elderly (70+) patients
+                  and semi-urban families.
+                </p>
+              </div>
+              <div className="cs-box">
+                <h4>What Was Built</h4>
+                <p>
+                  Browser-first clinic with zero-login browsing, 100% Hindi/English + Voice Assistant, and privacy-first
+                  UPI QR booking (₹100–₹150).
+                </p>
+              </div>
+              <div className="cs-box">
+                <h4>Outcome</h4>
+                <p>
+                  Live 0-to-1 consultation platform focused on elderly accessibility, transparent low-cost pricing, and
+                  doctor privacy.
+                </p>
+              </div>
+            </div>
+
+            <div className="btns" style={{ margin: '14px 0 6px' }}>
+              <a
+                className="btn p"
+                href={AYURVEDA_PROJECT.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Live Website ↗
+              </a>
+              <a
+                className="btn"
+                href={AYURVEDA_PROJECT.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub ↗
+              </a>
+              <a
+                className="btn"
+                href={`${base}${AYURVEDA_PROJECT.guidePdf}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                How It Works (PDF Guide) ↗
+              </a>
+              <button
+                className="read-more-btn"
+                style={{ marginTop: 0 }}
+                type="button"
+                aria-expanded={ayurvedaExpanded}
+                onClick={() => setAyurvedaExpanded((prev) => !prev)}
+              >
+                {ayurvedaExpanded ? 'Show less ↑' : 'Read full case study →'}
+              </button>
+            </div>
+
+            {ayurvedaExpanded && (
+              <div className="cs-detail">
+                <div className="star-grid">
+                  <div className="star-box">
+                    <h4>Situation</h4>
+                    <p>{AYURVEDA_PROJECT.situation}</p>
+                  </div>
+                  <div className="star-box">
+                    <h4>Task</h4>
+                    <p>{AYURVEDA_PROJECT.task}</p>
+                  </div>
+                  <div className="star-box">
+                    <h4>Action</h4>
+                    <ul>
+                      {AYURVEDA_PROJECT.actions.map((act) => (
+                        <li key={act}>{act}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="star-box">
+                    <h4>Result</h4>
+                    <p>{AYURVEDA_PROJECT.result}</p>
+                  </div>
+                </div>
+
+                <div className="star-grid">
+                  {AYURVEDA_PROJECT.decisions.map((d) => (
+                    <div className="star-box" key={d.label}>
+                      <h4>{d.label}</h4>
+                      <p>{d.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </article>
 
           <div className="grid-2">
             <article className="card" id="store-launcher">
@@ -245,76 +426,36 @@ export default function App() {
               </p>
             </article>
 
-            <article className="card" id="ayurveda-platform">
-              <span className="tag c">0-to-1 Product Concept</span>
-              <h3>Ayurveda Consultation Platform</h3>
-              <p>
-                A 0-to-1 product concept for booking and running online Ayurveda consultations, designed around trust,
-                low-friction scheduling, and repeat care.
-              </p>
-              <dl>
-                <dt>Target user &amp; journey</dt>
-                <dd>
-                  First-time and returning wellness patients: symptom discovery → practitioner match → slot booking →
-                  payment → video/async consultation → follow-up plan.
-                </dd>
-                <dt>MVP scope &amp; prioritisation</dt>
-                <dd>
-                  Prioritised practitioner availability, 2-step booking, and reliable payment confirmation over social
-                  feeds or complex EHR integrations in v1.
-                </dd>
-                <dt>Booking &amp; payment friction</dt>
-                <dd>
-                  Minimised drop-off by avoiding forced account creation before slot selection and supporting instant UPI
-                  / retry-friendly payment states.
-                </dd>
-                <dt>Launch &amp; iteration strategy</dt>
-                <dd>
-                  Start with a focused cohort of practitioners, review drop-off at each funnel step, and iterate on
-                  reminder nudges and follow-up booking.
-                </dd>
-              </dl>
-            </article>
-
             <article className="card">
               <span className="tag c">Product Analytics</span>
               <h3>What would I measure &amp; why?</h3>
               <p>North-star and funnel metrics for the Ayurveda Consultation Platform:</p>
               <ul className="metric-list">
                 <li>
-                  <strong>Booking conversion rate:</strong> Measures whether slot discovery and UX reduce top-of-funnel
-                  friction.
+                  <strong>Booking conversion rate:</strong> Measures whether zero-login browsing and voice guidance
+                  reduce top-of-funnel friction.
                 </li>
                 <li>
-                  <strong>Payment success rate:</strong> Catches gateway failures or trust drop-offs at the highest-intent
-                  step.
+                  <strong>Payment verification SLA (&lt;15m):</strong> Tracks how fast manual QR confirmations complete
+                  without losing patient trust.
                 </li>
                 <li>
-                  <strong>Appointment completion rate:</strong> Verifies patients and practitioners actually connect after
-                  booking.
+                  <strong>Appointment completion rate:</strong> Verifies patients and doctor actually connect in the
+                  chat/voice/video room.
                 </li>
                 <li>
-                  <strong>Cancellation rate:</strong> Signals scheduling mismatch, poor reminders, or long wait times.
+                  <strong>Cancellation rate:</strong> Signals slot mismatch, reminder gaps, or wait-time drop-offs.
                 </li>
                 <li>
-                  <strong>Repeat consultation rate:</strong> Core retention signal showing patients got real value.
+                  <strong>Repeat consultation rate:</strong> Core retention signal showing patients received trusted
+                  continuity of care.
                 </li>
               </ul>
-            </article>
-
-            <article className="card">
-              <span className="tag">AI Concepts · Grounded in Ops</span>
-              <h3>Order Exception Copilot &amp; Client Signal Miner</h3>
-              <dl>
-                <dt>Order Exception Copilot (Concept)</dt>
+              <dl style={{ marginTop: 14 }}>
+                <dt>AI Concepts · Order Exception Copilot &amp; Client Signal Miner</dt>
                 <dd>
-                  Detects stuck orders (e.g. packed but unshipped for days), explains likely root cause, and recommends
-                  the next action—targeting faster time-to-detect and resolution.
-                </dd>
-                <dt>Client Signal Miner (Concept)</dt>
-                <dd>
-                  Clusters recurring Slack threads, tickets, and call notes by frequency and client impact—building on my
-                  90-day ticket analysis to turn support noise into evidence-based roadmap inputs.
+                  Applying the same analytical lens to OMS ops: auto-triaging stuck orders and clustering recurring
+                  Slack/ticket themes into ranked backlog opportunities.
                 </dd>
               </dl>
             </article>
@@ -361,56 +502,7 @@ export default function App() {
         </div>
       </section>
 
-      <section id="oms-test" className="cs">
-        <div className="wrap">
-          <p className="eyebrow">Case Study</p>
-          <h2>OMS-Test: validating an order flow migration</h2>
-          <p className="lead">
-            An internal HotWax Commerce capability built during the Apache OFBiz-to-Moqui migration. Sanitised,
-            high-level account with no proprietary schemas or client data.
-          </p>
-
-          <div className="card">
-            <span className="tag c">Reported result</span>
-            <div className="big">{omsAfter ? '~30 min' : '~4 days'}</div>
-            <div className="lens" role="group" aria-label="Before or after">
-              <button type="button" aria-pressed={!omsAfter} onClick={() => setOmsAfter(false)}>
-                Before: manual verification
-              </button>
-              <button type="button" aria-pressed={omsAfter} onClick={() => setOmsAfter(true)}>
-                After: validation framework
-              </button>
-            </div>
-            <div className="bars">
-              <div className="bar" style={{ width: omsAfter ? '4%' : '100%' }}>
-                {omsAfter ? '~30 min' : '~4 days'}
-              </div>
-            </div>
-            <p style={{ color: 'var(--mute)', fontSize: 13 }}>
-              Reported reduction in verification time. Bar length is illustrative, not to scale.
-            </p>
-          </div>
-
-          <h3>Problem &amp; solution</h3>
-          <p>
-            Manual verification of Shopify-to-OMS mappings, order reconciliation, and database consistency took ~4 days
-            and delayed feedback during the OFBiz-to-Moqui rewrite. I owned the problem end to end—defining business and
-            technical validation requirements with engineering and QA to deliver a repeatable service- and SQL-based
-            framework that cut verification to ~30 minutes.
-          </p>
-
-          <figure className="cs-figure">
-            <img
-              src={`${base}images/oms-validation-visual.jpg`}
-              alt="Conceptual OMS-Test validation flow from Shopify Storefront through OMS Validation Engine to Verified Order State"
-              loading="lazy"
-            />
-            <figcaption>
-              Conceptual validation flow (AI-generated editorial diagram; no proprietary screens or schemas).
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+      <OmsTestCaseStudy base={base} />
 
       <section id="beyond">
         <div className="wrap">
@@ -484,20 +576,60 @@ export default function App() {
 
       <section id="cases">
         <div className="wrap">
-          <p className="eyebrow">Independent Product Analyses</p>
+          <p className="eyebrow">Independent Product Case Studies</p>
           <h2>How I break down consumer products</h2>
           <p className="lead">
-            Product tear-downs structured around user pain points, RICE prioritisation, and success metrics.
+            End-to-end product tear-downs structured around user friction, RICE-prioritised bets, success metrics, and
+            key trade-offs.
           </p>
-          <div className="grid">
+
+          <div className="teardown-tabs" role="tablist" aria-label="Consumer product case studies">
             {CASE_STUDIES.map((c) => (
-              <article className="card" key={c.title}>
-                <span className="tag">Product tear-down</span>
-                <h3>{c.title}</h3>
-                <p>{c.summary}</p>
-              </article>
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                aria-selected={activeCase.id === c.id}
+                onClick={() => setActiveCaseId(c.id)}
+              >
+                {c.title}
+              </button>
             ))}
           </div>
+
+          <article className="card" role="tabpanel">
+            <span className="tag c">Product Case Study</span>
+            <h3>{activeCase.title}: {activeCase.subtitle}</h3>
+            <div className="cs-grid">
+              <div className="cs-box">
+                <h4>Context &amp; Core Problem</h4>
+                <p>{activeCase.context}</p>
+              </div>
+              <div className="cs-box">
+                <h4>Target Users &amp; Friction</h4>
+                <ul className="cs-list">
+                  {activeCase.usersAndPain.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="cs-box">
+                <h4>Prioritised Solution (RICE Lens)</h4>
+                <p>{activeCase.opportunity}</p>
+              </div>
+              <div className="cs-box">
+                <h4>Success &amp; Guardrail Metrics</h4>
+                <ul className="cs-list">
+                  {activeCase.metrics.map((m) => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="note" style={{ marginBottom: 0 }}>
+              <strong>Key Trade-offs &amp; Risks:</strong> {activeCase.tradeoffs}
+            </p>
+          </article>
         </div>
       </section>
 
