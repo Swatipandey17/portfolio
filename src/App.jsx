@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
+import AyurvedaCaseStudy from './components/AyurvedaCaseStudy';
 import OmsTestCaseStudy from './components/OmsTestCaseStudy';
 import {
-  AYURVEDA_PROJECT,
   CASE_STUDIES,
   CATALOG_SKUS,
   EMAIL,
@@ -25,7 +25,6 @@ function getRowIssue(row) {
 export default function App() {
   const [roleFilter, setRoleFilter] = useState('all');
   const [omsExpanded, setOmsExpanded] = useState(false);
-  const [ayurvedaExpanded, setAyurvedaExpanded] = useState(false);
   const [checkedImport, setCheckedImport] = useState(false);
   const [activeCaseId, setActiveCaseId] = useState(CASE_STUDIES[0].id);
   const [showTopBtn, setShowTopBtn] = useState(false);
@@ -63,11 +62,12 @@ export default function App() {
           <a className="brand" href="#top" onClick={scrollToTop}>
             Swati Pandey
           </a>
-          <a href="#work">Experience</a>
-          <a href="#oms-case">Case studies</a>
-          <a href="#decisions">Product decisions</a>
+          <a href="#oms-case">OMS Case</a>
           <a href="#oms-test">OMS-Test</a>
-          <a href="#beyond">Beyond delivery</a>
+          <a href="#ayurveda-platform">Ayurveda</a>
+          <a href="#work">Other Work</a>
+          <a href="#beyond">Beyond</a>
+          <a href="#cases">Teardowns</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -105,79 +105,6 @@ export default function App() {
         </div>
       </header>
 
-      <section id="work">
-        <div className="wrap">
-          <p className="eyebrow">Experience &amp; Delivery</p>
-          <h2>From Product Associate Intern to Enterprise Delivery</h2>
-          <p className="lead">
-            Nearly three years at HotWax Commerce—from analysing 90 days of support tickets to leading enterprise OMS
-            delivery and shipping AI/automation tooling.
-          </p>
-          <div className="tl">
-            <div>
-              <strong>Product Associate</strong> <small>· Aug 2024 – Nov 2026</small>
-              <br />
-              Enterprise OMS implementation, product analytics (20+ Superset dashboards, Superset MCP), AI-assisted
-              tooling, peak-season readiness.
-            </div>
-            <div>
-              <strong>Product Associate Intern</strong> <small>· Feb 2024 – Jul 2024</small>
-              <br />
-              Analysed ~90 days of Slack and call history to identify recurring issues; wrote 20+ GitBook troubleshooting
-              guides; built reusable response templates; supported the UCG sprint.
-            </div>
-          </div>
-
-          <div className="lens" role="group" aria-label="Highlight by role">
-            <span>Highlight for:</span>
-            {[
-              { id: 'all', label: 'All' },
-              { id: 'apm', label: 'APM' },
-              { id: 'po', label: 'Product Owner' },
-              { id: 'pa', label: 'Product Analyst' },
-            ].map((btn) => (
-              <button
-                key={btn.id}
-                type="button"
-                aria-pressed={roleFilter === btn.id}
-                onClick={() => setRoleFilter(btn.id)}
-              >
-                {btn.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid">
-            {WORK_ITEMS.map((item) => {
-              const dimmed = roleFilter !== 'all' && !item.roles.includes(roleFilter);
-              return (
-                <article className={`card${dimmed ? ' dim' : ''}`} key={item.title}>
-                  <span className="tag c">{item.tag}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                  <details>
-                    <summary>My role and outcome</summary>
-                    <dl>
-                      <dt>What I did</dt>
-                      <dd>{item.did}</dd>
-                      <dt>Outcome</dt>
-                      <dd>{item.outcome}</dd>
-                    </dl>
-                  </details>
-                  {item.caseStudyHref && (
-                    <p style={{ marginTop: 12 }}>
-                      <a href={item.caseStudyHref}>
-                        <b>Read the full case study →</b>
-                      </a>
-                    </p>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       <section id="oms-case" className="cs">
         <div className="wrap">
           <p className="eyebrow">Featured Case Study | B2B SaaS | Enterprise Retail | Product Execution</p>
@@ -197,17 +124,17 @@ export default function App() {
                 </p>
               </div>
               <div className="cs-box">
-                <h4>My Ownership</h4>
+                <h4>Hard Trade-off &amp; Pushback</h4>
                 <p>
-                  Authored PRDs &amp; SOWs, ran twice-weekly client discussions, prioritised with RICE, and coordinated a
-                  13-member cross-functional team to launch.
+                  Pushed back on lower-impact UI requests ahead of peak season using RICE scoring—prioritising
+                  read-replica capacity, inventory sync accuracy, and exception visibility instead.
                 </p>
               </div>
               <div className="cs-box">
                 <h4>Outcome</h4>
                 <p>
-                  Delivered on schedule, supported Black Friday &amp; Cyber Monday traffic, and improved operational
-                  visibility through dashboards and exception tracking.
+                  Launched on schedule across a 13-member team, supported Black Friday &amp; Cyber Monday traffic, and
+                  improved operational exception visibility.
                 </p>
               </div>
             </div>
@@ -250,11 +177,12 @@ export default function App() {
                   </li>
                 </ul>
 
-                <h3>Key Product Decisions</h3>
+                <h3>Key Product Decision — Pushing Back on UI Requests Before Peak Season</h3>
                 <p>
-                  Balanced urgent client requests against engineering capacity by prioritising core order and inventory
-                  reliability, operational exception visibility, and peak-season readiness over lower-impact UI
-                  enhancements.
+                  When urgent client UI enhancement requests competed with engineering capacity ahead of Black Friday and
+                  Cyber Monday, I used RICE scoring in client discussions to push back on lower-impact UI changes and
+                  sequence core order/inventory reliability, read-replica scaling, and exception visibility first—keeping
+                  peak-season checkout stable and the launch on schedule.
                 </p>
 
                 <h3>Challenges &amp; Outcomes</h3>
@@ -282,142 +210,86 @@ export default function App() {
         </div>
       </section>
 
-      <section id="decisions">
+      <OmsTestCaseStudy base={base} />
+
+      <AyurvedaCaseStudy base={base} />
+
+      <section id="work">
         <div className="wrap">
-          <p className="eyebrow">Product Decisions &amp; Thinking</p>
-          <h2>How I frame problems, weigh alternatives, and measure success</h2>
+          <p className="eyebrow">Other Experience, Initiatives &amp; AI</p>
+          <h2>Additional shipped work &amp; internal tools</h2>
           <p className="lead">
-            Beyond delivery: the product judgment, trade-offs, and metrics behind my 0-to-1 builds and initiatives.
+            Nearly three years at HotWax Commerce—from building 20 operational KPI dashboards as an intern to automating
+            store setup, Superset updates, and CSV import validation.
           </p>
-
-          <article className="card" id="ayurveda-platform" style={{ marginBottom: 18 }}>
-            <span className="tag c">{AYURVEDA_PROJECT.subtitle}</span>
-            <h3>{AYURVEDA_PROJECT.title}</h3>
-            <p>
-              A live, zero-commission digital clinic for Dr. Rajnish Pandey built to make online Ayurveda consultations
-              accessible to elderly (70+) patients and semi-urban families without app downloads or language barriers.
-            </p>
-
-            <div className="cs-summary-row">
-              <div className="cs-box">
-                <h4>The Problem</h4>
-                <p>
-                  Manual phone/WhatsApp booking, English-heavy apps, and complex forms excluded elderly (70+) patients
-                  and semi-urban families.
-                </p>
-              </div>
-              <div className="cs-box">
-                <h4>What Was Built</h4>
-                <p>
-                  Browser-first clinic with zero-login browsing, 100% Hindi/English + Voice Assistant, and privacy-first
-                  UPI QR booking (₹100–₹150).
-                </p>
-              </div>
-              <div className="cs-box">
-                <h4>Outcome</h4>
-                <p>
-                  Live 0-to-1 consultation platform focused on elderly accessibility, transparent low-cost pricing, and
-                  doctor privacy.
-                </p>
-              </div>
+          <div className="tl">
+            <div>
+              <strong>Product Associate</strong> <small>· Aug 2024 – Nov 2026</small>
+              <br />
+              Enterprise OMS implementation, Superset MCP bulk automation, AI CSV import requirements, Store Launcher,
+              and peak-season readiness.
             </div>
+            <div>
+              <strong>Product Associate Intern</strong> <small>· Feb 2024 – Jul 2024</small>
+              <br />
+              Built and maintained 20 operational KPI dashboards using Apache Superset (Tathya); analysed ~90 days of
+              Slack and call history to write 20+ GitBook troubleshooting guides; supported UAT and the UCG sprint.
+            </div>
+          </div>
 
-            <div className="btns" style={{ margin: '14px 0 6px' }}>
-              <a
-                className="btn p"
-                href={AYURVEDA_PROJECT.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visit Live Website ↗
-              </a>
-              <a
-                className="btn"
-                href={AYURVEDA_PROJECT.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View on GitHub ↗
-              </a>
-              <a
-                className="btn"
-                href={`${base}${AYURVEDA_PROJECT.guidePdf}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                How It Works (PDF Guide) ↗
-              </a>
+          <div className="lens" role="group" aria-label="Highlight by role">
+            <span>Highlight for:</span>
+            {[
+              { id: 'all', label: 'All' },
+              { id: 'apm', label: 'APM' },
+              { id: 'po', label: 'Product Owner' },
+              { id: 'pa', label: 'Product Analyst' },
+            ].map((btn) => (
               <button
-                className="read-more-btn"
-                style={{ marginTop: 0 }}
+                key={btn.id}
                 type="button"
-                aria-expanded={ayurvedaExpanded}
-                onClick={() => setAyurvedaExpanded((prev) => !prev)}
+                aria-pressed={roleFilter === btn.id}
+                onClick={() => setRoleFilter(btn.id)}
               >
-                {ayurvedaExpanded ? 'Show less ↑' : 'Read full case study →'}
+                {btn.label}
               </button>
-            </div>
+            ))}
+          </div>
 
-            {ayurvedaExpanded && (
-              <div className="cs-detail">
-                <div className="star-grid">
-                  <div className="star-box">
-                    <h4>Situation</h4>
-                    <p>{AYURVEDA_PROJECT.situation}</p>
-                  </div>
-                  <div className="star-box">
-                    <h4>Task</h4>
-                    <p>{AYURVEDA_PROJECT.task}</p>
-                  </div>
-                  <div className="star-box">
-                    <h4>Action</h4>
-                    <ul>
-                      {AYURVEDA_PROJECT.actions.map((act) => (
-                        <li key={act}>{act}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="star-box">
-                    <h4>Result</h4>
-                    <p>{AYURVEDA_PROJECT.result}</p>
-                  </div>
-                </div>
+          <div className="grid">
+            {WORK_ITEMS.map((item) => {
+              const dimmed = roleFilter !== 'all' && !item.roles.includes(roleFilter);
+              return (
+                <article className={`card${dimmed ? ' dim' : ''}`} key={item.title}>
+                  <span className="tag c">{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <details>
+                    <summary>My role and outcome</summary>
+                    <dl>
+                      <dt>What I did</dt>
+                      <dd>{item.did}</dd>
+                      <dt>Outcome</dt>
+                      <dd>{item.outcome}</dd>
+                    </dl>
+                  </details>
+                </article>
+              );
+            })}
+          </div>
 
-                <div className="star-grid">
-                  {AYURVEDA_PROJECT.decisions.map((d) => (
-                    <div className="star-box" key={d.label}>
-                      <h4>{d.label}</h4>
-                      <p>{d.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </article>
-
-          <div className="grid-2">
+          <div className="grid-2" style={{ marginTop: 18 }}>
             <article className="card" id="store-launcher">
               <span className="tag c">Product Initiative</span>
               <h3>Store Launcher: Why automate store setup?</h3>
               <div className="big">3 hrs → 15 min</div>
               <dl>
-                <dt>Problem &amp; user</dt>
+                <dt>Problem &amp; alternatives considered</dt>
                 <dd>
-                  Internal implementation teams and clients spent ~3 hours manually configuring products, categories, and
-                  inventory on every existing store setup.
+                  Internal teams spent ~3 hours manually configuring products, categories, and inventory per store.
+                  Standardised CSV templates stayed error-prone; a guided Store Launcher workflow cut setup time by
+                  ~92% (~3 hours → ~15 minutes).
                 </dd>
-                <dt>Alternatives considered</dt>
-                <dd>
-                  Standardising manual CSV templates + checklists (still error-prone and slow) vs. engineering-only
-                  backend scripts (not reusable by product/ops).
-                </dd>
-                <dt>Why automation was selected</dt>
-                <dd>
-                  A guided Store Launcher workflow cuts setup time by ~92%, removes human copy-paste errors, and scales
-                  across future client onboardings.
-                </dd>
-                <dt>How success was measured</dt>
-                <dd>End-to-end store data setup time dropped from ~3 hours to ~15 minutes.</dd>
               </dl>
               <p style={{ marginTop: 14 }}>
                 <a className="btn" href="https://github.com/swati1717/store-launcher" target="_blank" rel="noopener noreferrer">
@@ -426,83 +298,46 @@ export default function App() {
               </p>
             </article>
 
-            <article className="card">
-              <span className="tag c">Product Analytics</span>
-              <h3>What would I measure &amp; why?</h3>
-              <p>North-star and funnel metrics for the Ayurveda Consultation Platform:</p>
-              <ul className="metric-list">
-                <li>
-                  <strong>Booking conversion rate:</strong> Measures whether zero-login browsing and voice guidance
-                  reduce top-of-funnel friction.
-                </li>
-                <li>
-                  <strong>Payment verification SLA (&lt;15m):</strong> Tracks how fast manual QR confirmations complete
-                  without losing patient trust.
-                </li>
-                <li>
-                  <strong>Appointment completion rate:</strong> Verifies patients and doctor actually connect in the
-                  chat/voice/video room.
-                </li>
-                <li>
-                  <strong>Cancellation rate:</strong> Signals slot mismatch, reminder gaps, or wait-time drop-offs.
-                </li>
-                <li>
-                  <strong>Repeat consultation rate:</strong> Core retention signal showing patients received trusted
-                  continuity of care.
-                </li>
-              </ul>
-              <dl style={{ marginTop: 14 }}>
-                <dt>AI Concepts · Order Exception Copilot &amp; Client Signal Miner</dt>
-                <dd>
-                  Applying the same analytical lens to OMS ops: auto-triaging stuck orders and clustering recurring
-                  Slack/ticket themes into ranked backlog opportunities.
-                </dd>
-              </dl>
+            <article className="card demo">
+              <span className="tag c">AI Feature Demo · Requirements &amp; Delivery</span>
+              <h3>AI CSV Import Checker (30 min → 10 sec)</h3>
+              <p>
+                Defined requirements for a one-click AI check that flags missing SKUs or blank quantities before import:
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>SKU</th>
+                    <th>Qty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SAMPLE_IMPORT_ROWS.map((row) => {
+                    const issue = checkedImport ? getRowIssue(row) : '';
+                    return (
+                      <tr key={row.order} className={issue ? 'bad' : ''}>
+                        <td>{row.order}</td>
+                        <td>{row.sku}</td>
+                        <td>{row.qty || '—'}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <button className="run" type="button" onClick={() => setCheckedImport(true)}>
+                Check import
+              </button>
+              <div className="out" aria-live="polite">
+                {checkedImport &&
+                  `${foundIssues.length} issues found. ${foundIssues
+                    .map((r) => `${r.order}: ${r.issue}`)
+                    .join('; ')}.`}
+              </div>
             </article>
           </div>
-
-          <article className="card demo" style={{ marginTop: 18 }}>
-            <span className="tag c">Shipped AI Feature · Interactive Demo</span>
-            <h3>AI CSV Import Checker (30 min → 10 sec)</h3>
-            <p>
-              Shipped to flag import errors—such as an order referencing a missing SKU or blank quantity—before they fail
-              downstream. Simplified simulation with sample data:
-            </p>
-            <table>
-              <thead>
-                <tr>
-                  <th>Order</th>
-                  <th>SKU</th>
-                  <th>Qty</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SAMPLE_IMPORT_ROWS.map((row) => {
-                  const issue = checkedImport ? getRowIssue(row) : '';
-                  return (
-                    <tr key={row.order} className={issue ? 'bad' : ''}>
-                      <td>{row.order}</td>
-                      <td>{row.sku}</td>
-                      <td>{row.qty || '—'}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-            <button className="run" type="button" onClick={() => setCheckedImport(true)}>
-              Check import
-            </button>
-            <div className="out" aria-live="polite">
-              {checkedImport &&
-                `${foundIssues.length} issues found. ${foundIssues
-                  .map((r) => `${r.order}: ${r.issue}`)
-                  .join('; ')}.`}
-            </div>
-          </article>
         </div>
       </section>
-
-      <OmsTestCaseStudy base={base} />
 
       <section id="beyond">
         <div className="wrap">
@@ -576,14 +411,14 @@ export default function App() {
 
       <section id="cases">
         <div className="wrap">
-          <p className="eyebrow">Independent Product Case Studies</p>
+          <p className="eyebrow">Independent Product Hypotheses · No Primary User Research</p>
           <h2>How I break down consumer products</h2>
           <p className="lead">
-            End-to-end product tear-downs structured around user friction, RICE-prioritised bets, success metrics, and
-            key trade-offs.
+            Independent product analyses and proposed hypotheses (not backed by internal company data or primary user
+            research), structured around user friction, RICE bets, metrics, and trade-offs.
           </p>
 
-          <div className="teardown-tabs" role="tablist" aria-label="Consumer product case studies">
+          <div className="teardown-tabs" role="tablist" aria-label="Consumer product teardowns">
             {CASE_STUDIES.map((c) => (
               <button
                 key={c.id}
@@ -598,7 +433,7 @@ export default function App() {
           </div>
 
           <article className="card" role="tabpanel">
-            <span className="tag c">Product Case Study</span>
+            <span className="tag">Independent Hypothesis</span>
             <h3>{activeCase.title}: {activeCase.subtitle}</h3>
             <div className="cs-grid">
               <div className="cs-box">
@@ -614,7 +449,7 @@ export default function App() {
                 </ul>
               </div>
               <div className="cs-box">
-                <h4>Prioritised Solution (RICE Lens)</h4>
+                <h4>Proposed Solution (RICE Lens)</h4>
                 <p>{activeCase.opportunity}</p>
               </div>
               <div className="cs-box">
