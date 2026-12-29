@@ -3,7 +3,7 @@ export const EMAIL = 'swatipandey170@gmail.com';
 export const PROOF_POINTS = [
   {
     metric: 'Enterprise OMS Launch',
-    role: 'Product Associate · 13-person team',
+    role: 'End-to-End Delivery · 13-person team',
     label: 'Led product coordination, PRDs, SOWs, RICE prioritisation, and sprint delivery for a US retail client.',
   },
   {
@@ -18,32 +18,39 @@ export const PROOF_POINTS = [
   },
 ];
 
-export const ENTERPRISE_OMS_CASE = [
-  {
-    label: 'Business context',
-    text: 'A US-based enterprise retail client needed a unified Order Management System to coordinate e-commerce and store fulfilment workflows reliably at scale, including peak traffic periods.',
-  },
-  {
-    label: 'User & operational problem',
-    text: 'Operations teams lacked clean visibility into stuck orders (such as packed orders unshipped for days), faced noisy alerts in Receiving, and had manual bottlenecks across imports and checkout adjustments.',
-  },
-  {
-    label: 'Product complexity',
-    text: 'Coordinating order routing, inventory synchronisation, Shopify–OMS data mappings, fulfilment by facility, and real-time inventory visibility at checkout.',
-  },
-  {
-    label: 'My ownership & decisions',
-    text: 'Authored SOWs and PRDs, ran twice-weekly client discussions, prioritised the backlog using RICE, planned sprints, and coordinated a 13-person cross-functional team.',
-  },
-  {
-    label: 'Challenges & trade-offs',
-    text: 'Balanced urgent client requests against engineering capacity by sequencing core order/inventory flows, exception visibility, and peak-season read-replica readiness ahead of lower-impact UI requests.',
-  },
-  {
-    label: 'Outcome & impact',
-    text: 'Requirements reached engineering clearly with blockers tracked openly, Black Friday / Cyber Monday traffic was supported, and teams gained clearer operational KPIs and reduced manual effort.',
-  },
-];
+export const AYURVEDA_PROJECT = {
+  title: 'Ayurveda Consultation Platform',
+  subtitle: '0-to-1 Product Development | AI-Assisted Development',
+  liveUrl: 'https://rajnishayurveda.care0.workers.dev',
+  githubUrl: 'https://github.com/Swatipandey17/ayurveda-consult',
+  guidePdf: 'Ayurveda_Consultation_Guide.pdf',
+  situation:
+    'Traditional Ayurveda consultations relied on manual phone and WhatsApp coordination, while English-heavy interfaces, mandatory app installs, and multi-step forms excluded elderly (70+) patients and semi-urban families.',
+  task:
+    'Design and ship a zero-commission, browser-first digital clinic connecting patients directly with Dr. Rajnish Pandey via chat (₹100), voice (₹100), and video (₹150) with minimal booking friction.',
+  actions: [
+    'Built an end-to-end consultation platform with zero-login browsing, 2-step booking (name only; age removed, phone optional), and family proxy booking for parents.',
+    'Integrated a 1-click Hindi/English toggle and a Hindi-to-English Voice Assistant (आवाज़ सहायक) with adjustable speech speed for elderly and non-typing users.',
+    'Designed a privacy-first UPI QR payment workflow with screenshot upload and a transparent 15-minute manual verification SLA—eliminating card/netbanking failures and keeping the doctor’s personal phone/UPI private.',
+    'Prioritised core MVP workflows (auto-opening consultation rooms 15 mins prior, doctor slot blocking, unread alerts, and digital prescriptions) over complex EHR integrations to accelerate launch.',
+  ],
+  result:
+    'Delivered a live, accessible 0-to-1 consultation platform focused on elderly accessibility, transparent low-cost pricing, privacy protection, and a streamlined patient–doctor workflow.',
+  decisions: [
+    {
+      label: 'Why browser-first instead of a mobile app?',
+      detail: 'Eliminates install drop-off for elderly patients and enables instant sharing across family WhatsApp links.',
+    },
+    {
+      label: 'Why QR + 15-min manual verification over a payment gateway?',
+      detail: 'Avoids gateway failures and MDR fees on ₹100–₹150 tickets while keeping trust high via explicit status tracking.',
+    },
+    {
+      label: 'What I would measure post-launch',
+      detail: 'Booking conversion, payment verification SLA (<15m), appointment completion rate, and repeat consultation rate.',
+    },
+  ],
+};
 
 export const WORK_ITEMS = [
   {
@@ -125,7 +132,64 @@ export const SAMPLE_IMPORT_ROWS = [
 ];
 
 export const CASE_STUDIES = [
-  { title: 'Google Maps', summary: 'Lens: search success, route completion, navigation usage, retention.' },
-  { title: 'Shopify', summary: 'Lens: merchant activation, time to first product listing, conversion.' },
-  { title: 'Swiggy', summary: 'Lens: order conversion, delivery experience, repeat orders, cancellations.' },
+  {
+    id: 'google-maps',
+    title: 'Google Maps',
+    subtitle: 'Solving Last-100-Metre Navigation & Landmark Trust in Dense Urban Markets',
+    context:
+      'In high-density Indian cities, pin drops frequently land on the wrong side of gated complexes, narrow lanes, or multi-entrance malls—causing missed pickups, rider calls, and navigation abandonment.',
+    usersAndPain: [
+      'Two-wheeler commuters & delivery partners: Struggle with lane-level turn timing and flyover vs. service-road ambiguity.',
+      'First-time visitors: Lose confidence in the final 100 metres when building entrances do not match street-centre coordinates.',
+    ],
+    opportunity:
+      'RICE-prioritised bet: Verified Entrance Pins + Audio-First Landmark Cues (e.g., "Take the left after the Metro pillar / Apollo Pharmacy") over 3D AR overlays, which drain battery and require high-end sensors.',
+    metrics: [
+      'North Star: Successful route completion rate without mid-route re-routing.',
+      'Secondary: Last-100m dwell time, call-to-confirm rate for ride/delivery partners, 28-day navigation retention.',
+      'Guardrail: Voice prompt fatigue / mute rate and battery consumption per 30-min trip.',
+    ],
+    tradeoffs:
+      'Crowdsourced entrance pins risk stale or spam edits—mitigated by weighting high-frequency delivery/ride-hailing GPS drop-off clusters above single user submissions.',
+  },
+  {
+    id: 'shopify',
+    title: 'Shopify',
+    subtitle: 'Accelerating Time-to-First-Sale for Non-Technical SMB Merchants',
+    context:
+      'Many new SMB merchants sign up for a trial with high intent but churn before publishing their store because catalogue setup, shipping zones, and payment/tax configuration feel overwhelming.',
+    usersAndPain: [
+      'First-time D2C founders: Drop off between account creation and publishing their first 5 SKUs.',
+      'Offline retailers migrating online: Have inventory in messy spreadsheets or WhatsApp catalogues rather than clean CSV schemas.',
+    ],
+    opportunity:
+      'RICE-prioritised bet: Guided "15-Minute Storefront Launch" with AI-assisted catalogue import validation + pre-filled regional shipping/tax defaults, rather than building more advanced theme customisation.',
+    metrics: [
+      'North Star: % of trial merchants reaching first live order within 14 days.',
+      'Secondary: Time to first 5 published products, checkout-ready activation rate, trial-to-paid conversion.',
+      'Guardrail: Support ticket volume on misconfigured shipping/taxes and post-import SKU error rate.',
+    ],
+    tradeoffs:
+      'Auto-selecting default shipping and theme presets speeds up activation but can reduce perceived brand uniqueness; solved via progressive disclosure after the first live product is published.',
+  },
+  {
+    id: 'swiggy',
+    title: 'Swiggy',
+    subtitle: 'Reducing Post-Order Anxiety & Cancellations During Peak-Hour Delays',
+    context:
+      'During rain or dinner peaks, ETA extensions and silent kitchen delays trigger user anxiety, support-chat spikes, and avoidable cancellations—hurting both unit economics and repeat trust.',
+    usersAndPain: [
+      'Hungry time-sensitive diners: See static "Preparing" states for 20+ minutes without knowing if the delay is at the restaurant or rider dispatch.',
+      'Support & ops teams: Absorb high "Where is my order?" ticket volume before an order is even genuinely late.',
+    ],
+    opportunity:
+      'RICE-prioritised bet: Proactive Delay Transparency + Micro-Recovery (real-time kitchen vs. rider milestone confidence + instant small-value credit/free-add-on on verified >15m breach) over blanket coupons.',
+    metrics: [
+      'North Star: 30-day repeat order rate among users who experienced a delayed order.',
+      'Secondary: Post-order cancellation rate, WISMO ("Where Is My Order") support contact rate, NPS on delayed orders.',
+      'Guardrail: Promo/credit cost per delayed order and restaurant prep-time gaming.',
+    ],
+    tradeoffs:
+      'Over-notifying users about minor 3-minute shifts increases anxiety; thresholds should trigger only when predicted delay crosses a meaningful confidence band (>8–10 mins).',
+  },
 ];
