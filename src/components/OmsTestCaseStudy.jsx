@@ -56,8 +56,8 @@ export default function OmsTestCaseStudy({ base }) {
         <div className="card">
           <div className="meta-strip" style={{ marginTop: 0 }}>
             <div>
-              <small>My Role</small>
-              <span>Product Associate / Product Initiative Owner</span>
+              <small>My Role &amp; Ownership</small>
+              <span>Defined validation requirements &amp; coordinated delivery with eng/QA</span>
             </div>
             <div>
               <small>Domain</small>
@@ -89,8 +89,7 @@ export default function OmsTestCaseStudy({ base }) {
             </div>
           </div>
           <p style={{ color: 'var(--mute)', fontSize: 13 }}>
-            Calculated ~99.5% reduction in turnaround time (based on 4 days = 96 hours vs. 30 minutes). Bar length is
-            illustrative.
+            Observed turnaround reduction from ~4 days of manual checking to ~30 minutes. Bar length is illustrative.
           </p>
 
           <figure className="cs-figure" style={{ marginBottom: 14 }}>
@@ -276,17 +275,17 @@ export default function OmsTestCaseStudy({ base }) {
                     <li>More repeatable validation</li>
                     <li>Automated testing support</li>
                     <li>Faster identification of inconsistencies</li>
-                    <li>~99.5% calculated reduction in turnaround time</li>
+                    <li>Reduced manual testing effort</li>
                   </ul>
                 </div>
               </div>
 
               <h3>My Contribution &amp; Impact</h3>
               <p>
-                Collaborated with engineering and QA teams to identify manual testing bottlenecks, structure business and
-                technical validation requirements, understand OMS order flows and cross-system discrepancies, and
-                deliver an internal reusable validation solution—reducing turnaround from <strong>4 days</strong> to{' '}
-                <strong>30 minutes</strong> (~99.5% calculated time reduction based on 96 hours vs. 30 minutes).
+                I owned defining the validation problem, structuring business and technical parity requirements, and
+                mapping Shopify–OMS discrepancies, then partnered with engineering and QA teams to build and run the
+                reusable service and SQL checks—reducing turnaround from <strong>4 days</strong> to{' '}
+                <strong>30 minutes</strong>.
               </p>
 
               <h3>Learnings &amp; Closing</h3>
